@@ -15,9 +15,21 @@ namespace eShopOnWeb.Gateway
                 reloadOnChange: true
             );
             
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                        .AllowAnyMethod()
+                        .AllowAnyHeader();
+                });
+            });
+            
             builder.Services.AddOcelot();
 
             var app = builder.Build();
+            
+            app.UseCors("AllowAll");
             
             await app.UseOcelot();
 
