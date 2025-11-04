@@ -1,0 +1,7 @@
+﻿services:
+  eshoponweb.gateway:
+    image: eshoponweb.gateway
+    build:
+      context: .
+      dockerfile: eShopOnWeb.Gateway/Dockerfile
+
