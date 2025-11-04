@@ -5,8 +5,8 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 8089
+          "Host": "catalogapi",
+          "Port": 8080
         }
       ],
       "UpstreamPathTemplate": "/api/catalog-{everything}",

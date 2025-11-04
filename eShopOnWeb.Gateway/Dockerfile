@@ -20,4 +20,10 @@ RUN dotnet publish "./eShopOnWeb.Gateway.csproj" -c $BUILD_CONFIGURATION -o /app
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+
+ENV ASPNETCORE_URLS=http://+:8080
+ENV GlobalConfiguration__BaseUrl=http://localhost:8080
+ENV Routes__0__DownstreamHostAndPorts__0__Host=localhost
+ENV Routes__0__DownstreamHostAndPorts__0__Port=8089
+
 ENTRYPOINT ["dotnet", "eShopOnWeb.Gateway.dll"]
