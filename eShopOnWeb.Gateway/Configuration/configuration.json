@@ -14,6 +14,13 @@
     }
   ],
   "GlobalConfiguration": {
-    "BaseUrl": "http://localhost:5055"
+    "BaseUrl": "http://localhost:5055",
+    "RateLimitOptions:": {
+      "ClientWhitelist": [],
+      "EnableRateLimiting": true,
+      "Period": "1s",
+      "PeriodTimeSpan": 5,
+      "Limit": 100
+    }
   }
 }
