@@ -1,6 +1,6 @@
 ﻿services:
   eshoponweb.gateway:
-    image: eshoponweb.gateway
+    image: ${DOCKER_REGISTRY-}gateway
     build:
       context: .
       dockerfile: eShopOnWeb.Gateway/Dockerfile
